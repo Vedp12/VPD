@@ -1,0 +1,34 @@
+{% load static %}
+{% include 'header.html' %}
+<link rel="stylesheet" href="{% static 'css/work.css' %}" />
+<link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <title>Work Tools</title>
+  </head>
+  <body>
+    <!--* Navbar link starts-->
+    {% include 'navbar.html' %}
+    <!--* Navbar link ends-->
+    <!--^ Tools Panel NAV (Horizontal)-->
+    <nav id="Left_container">
+      <ul id="Tool_nav">
+        <a href="{% url 'work_todo' %}"><li class="tool-item">
+          <i class="icon_n bi bi-calendar-check-fill"></i> <!--* TODO -->
+        </li></a>
+
+        <a href="{% url 'work_canva' %}"><li class="tool-item">
+          <i class="icon_n bi bi-palette-fill"></i> <!--* Canvas -->
+        </li></a>
+
+        <a href="{% url 'work_notes' %}"><li class="tool-item">
+          <i class="icon_n bi bi-stickies-fill"></i> <!--* Notes -->
+        </li></a>
+
+        <a href="{% url 'work_stack' %}"><li class="tool-item">
+          <i class="icon_n bi bi-layers-fill"></i> <!--* Stack -->
+        </li></a>
+      </ul>
+    </nav>
+    <div id="marginworking_space"> 
+
+
+

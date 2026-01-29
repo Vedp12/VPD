@@ -1,0 +1,266 @@
+{% load static %} {% include 'work.html' %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{% static 'css/todo.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="app-container">
+      <span id="Hi_Head">Task Manager:</span>
+      <div class="app-header"></div>
+      <div class="app-content">
+        <aside class="task-form-container">
+          <form class="task-form" method="post">
+            {% csrf_token %}
+            <h2 class="form-title">Create New Task</h2>
+
+            <div class="form-group">
+              <input
+                type="text"
+                id="taskName"
+                class="form-input"
+                name="Task_Name"
+                placeholder="Task name"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group folder-group">
+                <div class="select-wrapper">
+                  <select
+                  name="Task_Folder"
+                  id="taskFolder"
+                  class="form-select"
+                  >
+                  <option value="" selected disabled>Select folder</option>
+                  <!-- {% for fol in folder %}
+                    <option value="{{ fol.Task_Folder }}">{{ fol.Task_Folder }}</option>
+                  {% endfor %} -->
+                  </select>
+                  <i class="fas fa-folder icon-right"></i>
+                </div>
+              </div>
+
+              <div class="form-group priority-group">
+                <div class="select-wrapper">
+                  <select
+                    name="Task_Priority"
+                    id="taskPriority"
+                    class="form-select"
+                    required
+                  >
+                    <option value="" selected disabled>Priority</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                  <i class="fas fa-flag icon-right"></i>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="datetime-group">
+                <input
+                  type="datetime-local"
+                  name="Task_Date"
+                  class="datetime-input"
+                  required
+                />
+              </div>
+              <div class="datetime-quick-options">
+                <button type="button" class="quick-option" data-time="today">
+                  Today
+                </button>
+                <button type="button" class="quick-option" data-time="tomorrow">
+                  Tomorrow
+                </button>
+                <button type="button" class="quick-option" data-time="week">
+                  Next Week
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-plus"></i> Add Task
+            </button>
+          </form>
+        </aside>
+        <div class="task-section">
+          {% for task in tasks %}
+            <div class="task-card">
+              <div class="task-header">
+                <div class="task-title">
+                  <h3>{{ task.Task_Name }}</h3>
+                </div>
+                <div class="priority-container">
+                  <span class="priority {{ task.Task_Priority|lower }}"
+                    >{{ task.Task_Priority }}</span>
+                </div>
+              </div>
+              <div class="task-body">
+                <div class="task-info">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.75"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z"
+                    />
+                  </svg>
+                  <span>Due:</span>
+                  <span class="span_time-date" style="font-weight: 600"
+                    >{{ task.Task_Date|date:"M d, Y" }}</span
+                  >
+                </div>
+                <div class="task-info">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.75"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                    />
+                  </svg>
+                  <span>Time Left:</span>
+                  <div class="time-remaining">
+                    {% if task.Task_Date %}
+                    <span
+                      class="countdown-timer"
+                      data-deadline="{{ task.Task_Date|date:'c' }}"
+                      >--:--:--</span
+                    >
+                    {% else %}
+                    <span style="color: #888">No deadline</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="task-footer">
+                <a href="{% url 'delete_todo' task.id %}">
+                  <button class="delete-btn">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.75"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"
+                      />
+                    </svg>
+                    Delete
+                  </button>
+                </a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link   
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script>
+      // Quick date buttons functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const buttons = document.querySelectorAll(".quick-option");
+        const input = document.querySelector("input[name='Task_Date']");
+
+        buttons.forEach(button => {
+          button.addEventListener("click", function () {
+            const now = new Date();
+            let newDate = new Date();
+
+            if (button.dataset.time === "today") {
+              newDate.setHours(18, 0);  // Today at 6:00 PM
+            } else if (button.dataset.time === "tomorrow") {
+              newDate.setDate(now.getDate() + 1);
+              newDate.setHours(18, 0);
+            } else if (button.dataset.time === "week") {
+              newDate.setDate(now.getDate() + 7);
+              newDate.setHours(18, 0);
+            }
+
+            const formatted = newDate.toISOString().slice(0,16);
+            input.value = formatted;
+          });
+        });
+
+        // Countdown timer functionality
+        function updateCountdowns() {
+          const now = new Date();
+
+          document.querySelectorAll(".countdown-timer").forEach((timer) => {
+            const deadlineStr = timer.dataset.deadline;
+            if (!deadlineStr) return;
+
+            const deadline = new Date(deadlineStr);
+            const diffMs = deadline - now;
+            const diffSec = Math.floor(diffMs / 1000);
+
+            if (diffSec <= 0) {
+              timer.textContent = "Overdue!";
+              timer.style.color = "#ef4444";
+              timer.style.fontWeight = "600";
+              return;
+            }
+
+            const days = Math.floor(diffSec / 86400);
+            const hours = Math.floor((diffSec % 86400) / 3600);
+            const minutes = Math.floor((diffSec % 3600) / 60);
+            const seconds = diffSec % 60;
+
+            const pad = (num) => num.toString().padStart(2, "0");
+            
+            if (days > 0) {
+              timer.textContent = `${days}d ${pad(hours)}h ${pad(minutes)}m`;
+              if (days <= 1) {
+                timer.style.color = "#f59e0b";
+                timer.style.fontWeight = "600";
+              } else {
+                timer.style.color = "";
+                timer.style.fontWeight = "";
+              }
+            } else {
+              timer.textContent = `${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+              timer.style.color = "#ef4444";
+              timer.style.fontWeight = "600";
+            }
+          });
+        }
+
+        // Initialize and update countdowns every second
+        updateCountdowns();
+        setInterval(updateCountdowns, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #d6e2f5;
+  color: #333;
+}
+
+#Main_container {
+  display: flex;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  gap: 2rem;
+}
+
+#Left_container {
+  position: fixed;
+  /* left: 5px; */
+  top: 92px;
+  width: 80px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  /* padding: 15px; */
+}
+
+#Tool_nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-item {
+  position: relative;
+  list-style-type: none;
+}
+
+.icon_n {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  color: #5a5a5a;
+  font-size: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  /* padding-left: 1px; */
+}
+
+.icon_n:hover {
+  color: #6e8efb;
+}
+
+#marginworking_space{
+
+  margin-top: 7px;
+  margin-left: 85px;
+  /* border: 2px solid black; */
+}

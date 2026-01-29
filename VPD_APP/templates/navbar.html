@@ -1,0 +1,43 @@
+<nav class="navbar-sec">
+  <div class="nav_container">
+    <ul class="nav-items">
+      <a
+        class="anchor_tab {% if current_page == 'profile' %}active{% endif %}"
+        href="{% url 'profile' %}"
+      >
+        <img
+          src="static/img/profile_pic.jpg"
+          class="user_icon"
+          alt="User Profile"
+        />
+      </a>
+
+      <a
+        class="anchor_tab {% if current_page == 'home' %}active{% endif %}"
+        href="{% url 'home' %}"
+      >
+        <li class="name_nav_items">
+          <i class="fas fa-home"></i><span>Home</span>
+        </li>
+      </a>
+
+      <a
+        class="anchor_tab {% if current_page == 'work' %}active{% endif %}"
+        href="{% url 'work' %}"
+      >
+        <li class="name_nav_items">
+          <i class="fas fa-briefcase"></i><span>Work</span>
+        </li>
+      </a>
+
+      <a
+        class="anchor_tab {% if current_page == 'password' %}active{% endif %}"
+        href="{% url 'password' %}"
+      >
+        <li class="name_nav_items">
+          <i class="bi bi-shield-lock-fill"></i><span>Password</span>
+        </li>
+      </a>
+    </ul>
+  </div>
+</nav>

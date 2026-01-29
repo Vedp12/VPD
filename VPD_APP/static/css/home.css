@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+  /* width: 100%; */
+}
+
+body {
+  background-color: #d6e2f5;
+  color: #333;
+  /* overflow: hidden; */
+}
+
+#Main_container {
+  width: 100%;
+  display: flex;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+#LBox_container {
+  flex: 0 0 350px;
+  background: white;
+  border-radius: 16px;
+  height: 430px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#LBox_container h2 {
+  color: #4a4a4a;
+  margin-bottom: 1.5rem;
+}
+
+#avtar_img {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #6e8efb;
+  margin-bottom: 1.5rem;
+}
+
+.LBox_data {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  width: 100%;
+  font-weight: 500;
+  cursor: pointer;
+}
+#RDBox_container {
+  flex: 1;
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+#RD_Fcontainer {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.RDFlex_container {
+  flex: 1;
+  max-width: 300px;
+  background: linear-gradient(135deg, #f5f7fa, #e4e8f0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.RDFlex_container:hover {
+  transform: translateY(-5px);
+}
+
+.RDFlex_container h3 {
+  color: #6e8efb;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.inp_data {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+.RD_work {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.RD_work:hover {
+  background-color: #dbdddf;
+  cursor: pointer;
+}
+.RD_work h1 {
+  color: #6e8efb;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.RD_work p {
+  color: #666;
+  line-height: 1.6;
+}

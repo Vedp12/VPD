@@ -1,0 +1,70 @@
+{% load static %}
+{% include 'header.html' %}
+    <link rel="stylesheet" href="{% static 'css/home.css'%}" />
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}" />
+    <title>Home</title>
+  </head>
+  <body>
+    <!--* Navbar link starts-->
+    {% include 'navbar.html' %}
+    <!--* Navbar link ends-->
+    <div id="Main_container">
+      <div id="LBox_container">
+        
+        <img
+          src="static/img/profile_pic.jpg"
+          id="avtar_img"
+          alt="Profile Avatar"
+        />
+        
+          {% if latest_front %}
+            <span class="LBox_data">{{ latest_front.front_name }}</span>
+            <span class="LBox_data">{{ latest_front.front_email }}</span>
+          {% endif %}
+      </div>
+
+      <div id="RDBox_container">
+        <div id="RD_Fcontainer">
+          <div class="RDFlex_container" id="Atten_data">
+            <h3>Notes</h3>
+            <h1 class="inp_data">10</h1>
+            
+          </div>
+          <div class="RDFlex_container" id="Work_data">
+            <h3>Tasks Saved</h3>
+            <h1 class="inp_data">10</h1>
+            
+          </div>
+        </div>
+
+        {% for notes in notes_list %}
+        <div class="RD_work">
+          <h1>{{ notes.Note_name }}</h1>
+          <p>
+            {{ notes.Note_Description }}
+          </p>
+        </div>
+        {% endfor %}
+    <!--* Whole code 
+          <div>
+    {% for work in Notes %}
+    <h3>{{ work.Note_name }}</h3>
+    {% if work.Note_image %}
+    <img
+      src="{{ work.Note_image.url }}"
+      alt="{{ work.Note_name }}"
+      width="200px"
+    />
+    {% endif %}
+    <p>Codeword: {{ work.Note_code }}</p>
+    <p>Priority: {{ work.Note_Priority }}</p>
+    <p>Description: {{ work.Note_Description }}</p>
+    <p>Date Added: {{ work.Note_Date }}</p>
+    <hr />
+    {% endfor %}
+  </div>
+    -->
+      </div>
+    </div>
+  </body>
+</html>
